@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHO? — Deck Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d1b212ee7b1473f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'player-one': '#C85A32',
+        'player-one-surface': '#FFEDE8',
+        'on-player-one-surface': '#5C1900',
+        'player-two': '#3A6B88',
+        'on-player-two': '#FFFFFF',
+        'player-two-surface': '#E4F3FF',
+        'on-player-two-surface': '#00344B',
+        'voice-active': '#3D7A5A',
+        'on-voice-active': '#FFFFFF',
+        'voice-active-surface': '#E6F2EC',
+        'on-voice-active-surface': '#123824',
+        'destructive': '#B33A32',
+        'eliminated': '#E6E4DE',
+        'light-primary': '#1E2022',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#6E7177',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F3EF',
+        'light-on-surface': '#1E2022',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1E2022',
+        'light-surface-container': '#ECEAE3',
+        'light-on-surface-container': '#1E2022',
+        'light-outline': '#DFDCD4',
+        'light-muted': '#696C72',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'thumb-dock': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '4px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-flip': '120ms',
+        'sheet-enter': '240ms',
+        'sheet-exit': '160ms',
+      },
+      transitionDelay: {
+        'card-flip': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-flip': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col px-page-margin pt-7 pb-6">
+
+    <!-- Top Bar: Back + Editable Deck Title + Counter + Save -->
+    <header class="flex items-center justify-between gap-gutter-sm pb-gutter-md">
+      <button type="button" aria-label="Back to My Decks" class="w-12 h-12 shrink-0 rounded-DEFAULT bg-light-surface-card text-light-on-surface border border-light-outline flex items-center justify-center active:translate-y-0.5 transition-transform duration-card-flip">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+
+      <div class="flex-1 min-w-0">
+        <label for="deck-title-input" class="sr-only">Deck title</label>
+        <input id="deck-title-input" type="text" value="Family &amp; Friends" maxlength="24" class="w-full min-h-[44px] px-gutter-sm py-1 rounded-sm bg-transparent border border-transparent hover:border-light-outline focus:bg-light-surface-card focus:border-light-primary focus:ring-0 font-headline text-headline-md text-light-on-surface truncate">
+      </div>
+
+      <button id="save-deck-btn" type="button" class="min-h-[48px] px-gutter-lg shrink-0 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-sm border border-light-primary active:translate-y-0.5 transition-transform duration-card-flip">
+        <span data-design-text-token="label-sm">Save</span>
+      </button>
+    </header>
+
+    <!-- Counter & Rules Bar -->
+    <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md">
+      <p id="limit-note" class="font-body text-[13px] text-light-muted">
+        Maximum 24 characters per deck.
+      </p>
+      <span id="deck-counter" class="px-2.5 py-1 rounded-sm bg-light-surface-card border border-light-outline font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">
+        14 / 24 max
+      </span>
+    </div>
+
+    <!-- 3-Column Character Slot Grid -->
+    <main id="slots-grid" class="flex-1 grid grid-cols-3 gap-gutter-md content-start pb-gutter-xl">
+
+      <!-- Slot 1 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Leo" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-player-one-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#FFEDE8"></rect>
+            <circle cx="40" cy="34" r="14" fill="#D98B6C"></circle>
+            <path d="M24 32c0-12 32-12 32 0v-4c0-10-32-10-32 0z" fill="#2D2A26"></path>
+            <circle cx="35" cy="34" r="2" fill="#1E2022"></circle><circle cx="45" cy="34" r="2" fill="#1E2022"></circle>
+            <path d="M36 41c2 2 6 2 8 0" fill="none" stroke="#1E2022" stroke-width="2" stroke-linecap="round"></path>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#C85A32"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Leo</span>
+      </div>
+
+      <!-- Slot 2 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Maya" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-player-two-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#E4F3FF"></rect>
+            <circle cx="40" cy="34" r="14" fill="#F2C2A2"></circle>
+            <circle cx="34" cy="34" r="4.5" fill="none" stroke="#1E2022" stroke-width="2"></circle>
+            <circle cx="46" cy="34" r="4.5" fill="none" stroke="#1E2022" stroke-width="2"></circle>
+            <line x1="38.5" y1="34" x2="41.5" y2="34" stroke="#1E2022" stroke-width="2"></line>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#3A6B88"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Maya</span>
+      </div>
+
+      <!-- Slot 3 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Sam" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-voice-active-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#E6F2EC"></rect>
+            <circle cx="40" cy="34" r="14" fill="#8C583A"></circle>
+            <path d="M22 25h36l-4-10H26z" fill="#3D7A5A"></path>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#1E2022"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Sam</span>
+      </div>
+
+      <!-- Slot 4 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Nora" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-light-surface-container overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#ECEAE3"></rect>
+            <circle cx="40" cy="34" r="14" fill="#E6B08E"></circle>
+            <path d="M24 28c0-11 32-11 32 0" fill="#C85A32"></path>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#3A6B88"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Nora</span>
+      </div>
+
+      <!-- Slot 5 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Omar" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-player-one-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#FFEDE8"></rect>
+            <circle cx="40" cy="34" r="14" fill="#A66E4E"></circle>
+            <path d="M28 40c2 8 22 8 24 0" fill="#2D2A26"></path>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#1E2022"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Omar</span>
+      </div>
+
+      <!-- Slot 6 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Ava" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-player-two-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#E4F3FF"></rect>
+            <circle cx="40" cy="34" r="14" fill="#F2C2A2"></circle>
+            <path d="M26 24h28v6H26z" fill="#1E2022"></path>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#C85A32"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Ava</span>
+      </div>
+
+      <!-- Slot 7 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Eli" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-light-surface-container overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#ECEAE3"></rect>
+            <circle cx="40" cy="34" r="14" fill="#D98B6C"></circle>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#3D7A5A"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Eli</span>
+      </div>
+
+      <!-- Slot 8 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Zoe" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-voice-active-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#E6F2EC"></rect>
+            <circle cx="40" cy="34" r="14" fill="#8C583A"></circle>
+            <circle cx="34" cy="34" r="4" fill="none" stroke="#1E2022" stroke-width="2"></circle>
+            <circle cx="46" cy="34" r="4" fill="none" stroke="#1E2022" stroke-width="2"></circle>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#3A6B88"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Zoe</span>
+      </div>
+
+      <!-- Slot 9 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Kai" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-player-one-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#FFEDE8"></rect>
+            <circle cx="40" cy="34" r="14" fill="#E6B08E"></circle>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#1E2022"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Kai</span>
+      </div>
+
+      <!-- Slot 10 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Tess" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-player-two-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#E4F3FF"></rect>
+            <circle cx="40" cy="34" r="14" fill="#A66E4E"></circle>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#C85A32"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Tess</span>
+      </div>
+
+      <!-- Slot 11 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Ben" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-light-surface-container overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#ECEAE3"></rect>
+            <circle cx="40" cy="34" r="14" fill="#F2C2A2"></circle>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#3A6B88"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Ben</span>
+      </div>
+
+      <!-- Slot 12 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Ivy" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-voice-active-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#E6F2EC"></rect>
+            <circle cx="40" cy="34" r="14" fill="#D98B6C"></circle>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#3D7A5A"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Ivy</span>
+      </div>
+
+      <!-- Slot 13 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Max" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-player-one-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#FFEDE8"></rect>
+            <circle cx="40" cy="34" r="14" fill="#8C583A"></circle>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#1E2022"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Max</span>
+      </div>
+
+      <!-- Slot 14 -->
+      <div data-slot class="relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-remove aria-label="Remove Mia" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-player-two-surface overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#E4F3FF"></rect>
+            <circle cx="40" cy="34" r="14" fill="#E6B08E"></circle>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#C85A32"></rect>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">Mia</span>
+      </div>
+
+      <!-- Empty Dashed "+ Add" Tile -->
+      <button id="add-slot-btn" type="button" class="rounded-DEFAULT bg-light-surface border-2 border-dashed border-light-outline p-gutter-sm flex flex-col items-center justify-center gap-gutter-xs min-h-[116px] text-light-muted hover:text-light-on-surface hover:border-light-on-surface transition-colors duration-card-flip">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_photo_alternate</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">+ Add</span>
+      </button>
+
+    </main>
+
+    <!-- Bottom Minimum Requirement Note -->
+    <footer class="pt-gutter-sm border-t border-light-outline flex items-center justify-between text-[12px] text-light-muted">
+      <span>Minimum 12 characters to play</span>
+      <span id="deck-ready-badge" class="font-label font-semibold text-voice-active">Ready to play</span>
+    </footer>
+
+  </div>
+
+  <script>
+    const grid = document.getElementById('slots-grid');
+    const addBtn = document.getElementById('add-slot-btn');
+    const counter = document.getElementById('deck-counter');
+    const readyBadge = document.getElementById('deck-ready-badge');
+    const saveBtn = document.getElementById('save-deck-btn');
+    const sampleNames = ['Jude', 'Ruby', 'Noah', 'Eva', 'Finn', 'Lily', 'Hugo', 'Aria', 'Cole', 'Sage'];
+    let sampleIdx = 0;
+
+    function updateState() {
+      const count = grid.querySelectorAll('[data-slot]').length;
+      counter.textContent = count + ' / 24 max';
+      const isReady = count >= 12;
+      readyBadge.textContent = isReady ? 'Ready to play' : 'Need ' + (12 - count) + ' more';
+      readyBadge.className = isReady
+        ? 'font-label font-semibold text-voice-active'
+        : 'font-label font-semibold text-player-one';
+      saveBtn.disabled = !isReady;
+      saveBtn.classList.toggle('opacity-40', !isReady);
+
+      const atMax = count >= 24;
+      addBtn.disabled = atMax;
+      addBtn.classList.toggle('opacity-40', atMax);
+      addBtn.classList.toggle('pointer-events-none', atMax);
+    }
+
+    grid.addEventListener('click', (e) => {
+      const removeBtn = e.target.closest('[data-remove]');
+      if (removeBtn) {
+        removeBtn.closest('[data-slot]').remove();
+        updateState();
+      }
+    });
+
+    addBtn.addEventListener('click', () => {
+      const count = grid.querySelectorAll('[data-slot]').length;
+      if (count >= 24) return;
+      const name = sampleNames[sampleIdx % sampleNames.length];
+      sampleIdx++;
+      const slot = document.createElement('div');
+      slot.setAttribute('data-slot', '');
+      slot.className = 'relative rounded-DEFAULT bg-light-surface-card border border-light-outline p-gutter-sm flex flex-col items-center gap-gutter-xs';
+      slot.innerHTML = `
+        <button type="button" data-remove aria-label="Remove ${name}" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+        <div class="w-full aspect-square rounded-sm bg-light-surface-container overflow-hidden">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <rect width="80" height="80" fill="#ECEAE3"/>
+            <circle cx="40" cy="34" r="14" fill="#D98B6C"/>
+            <rect x="24" y="52" width="32" height="28" rx="10" fill="#3A6B88"/>
+          </svg>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface truncate w-full text-center">${name}</span>
+      `;
+      grid.insertBefore(slot, addBtn);
+      updateState();
+    });
+  </script>
+
+
+</body></html>

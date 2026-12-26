@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHO? — Result</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d1b212ee7b1473f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'player-one': '#C85A32',
+        'player-one-surface': '#FFEDE8',
+        'on-player-one-surface': '#5C1900',
+        'player-two': '#3A6B88',
+        'on-player-two': '#FFFFFF',
+        'player-two-surface': '#E4F3FF',
+        'on-player-two-surface': '#00344B',
+        'voice-active': '#3D7A5A',
+        'on-voice-active': '#FFFFFF',
+        'voice-active-surface': '#E6F2EC',
+        'on-voice-active-surface': '#123824',
+        'destructive': '#B33A32',
+        'eliminated': '#E6E4DE',
+        'light-primary': '#1E2022',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#6E7177',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F3EF',
+        'light-on-surface': '#1E2022',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1E2022',
+        'light-surface-container': '#ECEAE3',
+        'light-on-surface-container': '#1E2022',
+        'light-outline': '#DFDCD4',
+        'light-muted': '#696C72',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'thumb-dock': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '4px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-flip': '120ms',
+        'sheet-enter': '240ms',
+        'sheet-exit': '160ms',
+      },
+      transitionDelay: {
+        'card-flip': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-flip': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between px-page-margin pt-7 pb-6">
+
+    <!-- Top Safe Area + Turns Count -->
+    <header class="flex items-center justify-center pt-gutter-md">
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+        11 TURNS PLAYED
+      </span>
+    </header>
+
+    <!-- Winner Headline + Side-by-Side Reveal -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-gutter-xl">
+      <div class="text-center flex flex-col items-center gap-gutter-sm">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-player-one-surface text-on-player-one-surface font-label text-label-sm inline-flex items-center gap-gutter-sm" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-player-one" aria-hidden="true"></span>
+          <span>Correct Guess</span>
+        </span>
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">
+          Player 1 Wins
+        </h1>
+      </div>
+
+      <!-- Side-by-Side Secret Reveal -->
+      <div class="w-full grid grid-cols-2 gap-gutter-md">
+        <!-- Player 1 Secret -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-card border-2 border-player-one p-gutter-md flex flex-col items-center gap-gutter-sm text-center">
+          <span class="font-label text-label-sm text-on-player-one-surface bg-player-one-surface px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">
+            Player 1
+          </span>
+          <div class="w-full aspect-square rounded-DEFAULT bg-light-surface flex items-center justify-center overflow-hidden">
+            <svg viewBox="0 0 80 80" class="w-full h-full" aria-hidden="true">
+              <rect x="19" y="26" width="42" height="28" rx="12" fill="#2C2826"></rect>
+              <path d="M24 74 C24 62, 56 62, 56 74 Z" fill="#ECEAE3"></path>
+              <circle cx="40" cy="42" r="19" fill="#E8B89A"></circle>
+              <path d="M19 34 C19 16, 61 16, 61 34 Z" fill="#2C2826"></path>
+              <circle cx="31" cy="40" r="2.2" fill="#1E2022"></circle>
+              <circle cx="49" cy="40" r="2.2" fill="#1E2022"></circle>
+              <path d="M34 50 Q40 55 46 50" stroke="#1E2022" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+              <circle cx="19" cy="44" r="2.5" fill="#C85A32"></circle>
+              <circle cx="61" cy="44" r="2.5" fill="#C85A32"></circle>
+            </svg>
+          </div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Maya</h2>
+        </article>
+
+        <!-- Player 2 Secret -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-card border-2 border-player-two p-gutter-md flex flex-col items-center gap-gutter-sm text-center">
+          <span class="font-label text-label-sm text-on-player-two-surface bg-player-two-surface px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">
+            Player 2
+          </span>
+          <div class="w-full aspect-square rounded-DEFAULT bg-light-surface flex items-center justify-center overflow-hidden">
+            <svg viewBox="0 0 80 80" class="w-full h-full" aria-hidden="true">
+              <path d="M24 74 C24 62, 56 62, 56 74 Z" fill="#ECEAE3"></path>
+              <circle cx="40" cy="42" r="19" fill="#A66E4E"></circle>
+              <path d="M23 47 C23 62, 57 62, 57 47 C52 52, 28 52, 23 47 Z" fill="#2C2826"></path>
+              <path d="M20 28 C20 14, 60 14, 60 28 Z" fill="#3A6B88"></path>
+              <rect x="14" y="26" width="52" height="5" rx="2.5" fill="#1E2022"></rect>
+              <circle cx="31" cy="40" r="2.2" fill="#1E2022"></circle>
+              <circle cx="49" cy="40" r="2.2" fill="#1E2022"></circle>
+              <path d="M34 50 Q40 55 46 50" stroke="#1E2022" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Hugo</h2>
+        </article>
+      </div>
+    </main>
+
+    <!-- Bottom Thumb Zone: Rematch + Home -->
+    <footer class="flex flex-col gap-gutter-md pb-gutter-sm">
+      <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[56px] px-gutter-xl py-gutter-md rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary active:translate-y-0.5 transition-transform duration-card-flip">
+        <span data-design-text-token="label-lg">Rematch</span>
+      </button>
+
+      <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[56px] px-gutter-xl py-gutter-md rounded-DEFAULT bg-light-surface-card text-light-on-surface-card font-label text-label-lg border border-light-outline active:translate-y-0.5 transition-transform duration-card-flip">
+        <span data-design-text-token="label-lg">Home</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

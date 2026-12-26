@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHO? — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d1b212ee7b1473f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'player-one': '#C85A32',
+        'player-one-surface': '#FFEDE8',
+        'on-player-one-surface': '#5C1900',
+        'player-two': '#3A6B88',
+        'on-player-two': '#FFFFFF',
+        'player-two-surface': '#E4F3FF',
+        'on-player-two-surface': '#00344B',
+        'voice-active': '#3D7A5A',
+        'on-voice-active': '#FFFFFF',
+        'voice-active-surface': '#E6F2EC',
+        'on-voice-active-surface': '#123824',
+        'destructive': '#B33A32',
+        'eliminated': '#E6E4DE',
+        'light-primary': '#1E2022',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#6E7177',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F3EF',
+        'light-on-surface': '#1E2022',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1E2022',
+        'light-surface-container': '#ECEAE3',
+        'light-on-surface-container': '#1E2022',
+        'light-outline': '#DFDCD4',
+        'light-muted': '#696C72',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'thumb-dock': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '4px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-flip': '120ms',
+        'sheet-enter': '240ms',
+        'sheet-exit': '160ms',
+      },
+      transitionDelay: {
+        'card-flip': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-flip': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col justify-end overflow-hidden">
+
+    <!-- Underlying Home Screen (Dimmed, no blur) -->
+    <div class="absolute inset-0 flex flex-col justify-between px-page-margin pt-7 pb-6 opacity-40 pointer-events-none" aria-hidden="true">
+      <header class="flex items-center justify-end gap-gutter-sm">
+        <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-card border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">help</span>
+        </div>
+        <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-card border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </div>
+      </header>
+      <div class="flex-1 flex flex-col items-center justify-center text-center">
+        <div class="w-16 h-20 rounded-md bg-light-surface-card border border-light-outline flex items-center justify-center mb-gutter-xl">
+          <span class="font-display text-display-lg-mobile text-player-one">?</span>
+        </div>
+        <span class="font-display text-display-lg-mobile text-light-on-surface">WHO?</span>
+      </div>
+      <div class="h-32"></div>
+    </div>
+
+    <!-- Matte Scrim (No glassmorphism) -->
+    <div class="absolute inset-0 bg-light-on-surface/35" aria-hidden="true"></div>
+
+    <!-- Settings Bottom Sheet -->
+    <section role="dialog" aria-label="Settings" class="relative z-10 w-full bg-light-surface-card rounded-t-xl border-t border-light-outline px-page-margin pt-gutter-md pb-8 flex flex-col gap-gutter-lg max-h-[88vh] overflow-y-auto">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-light-outline mx-auto shrink-0" aria-hidden="true"></div>
+
+      <!-- Header + Close -->
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+          Settings
+        </h2>
+        <button type="button" aria-label="Close settings" class="w-12 h-12 rounded-DEFAULT bg-light-surface text-light-on-surface border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Group 1: Gameplay -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-muted uppercase tracking-wider" data-design-text-token="label-sm">
+          Gameplay
+        </span>
+        <div class="rounded-md bg-light-surface border border-light-outline divide-y divide-light-outline">
+
+          <!-- Sound Effects -->
+          <div class="min-h-[56px] px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface">Sound Effects</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Sound Effects" data-switch class="w-12 h-7 rounded-full bg-light-primary p-1 flex items-center justify-end transition-colors duration-card-flip">
+              <span class="w-5 h-5 rounded-full bg-light-surface-card block"></span>
+            </button>
+          </div>
+
+          <!-- Haptic Feedback -->
+          <div class="min-h-[56px] px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface">Haptic Feedback</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Haptic Feedback" data-switch class="w-12 h-7 rounded-full bg-light-primary p-1 flex items-center justify-end transition-colors duration-card-flip">
+              <span class="w-5 h-5 rounded-full bg-light-surface-card block"></span>
+            </button>
+          </div>
+
+          <!-- Default Grid Size -->
+          <div class="min-h-[56px] px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface">Default Grid</span>
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-DEFAULT bg-light-surface-card border border-light-outline" data-segment>
+              <button type="button" aria-pressed="true" class="min-h-[32px] px-3 rounded-sm bg-light-primary text-light-on-primary font-mono text-[12px] font-semibold">3-col</button>
+              <button type="button" aria-pressed="false" class="min-h-[32px] px-3 rounded-sm bg-transparent text-light-muted font-mono text-[12px] font-semibold">4-col</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Group 2: Voice Chat -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-muted uppercase tracking-wider" data-design-text-token="label-sm">
+          Voice Chat
+        </span>
+        <div class="rounded-md bg-light-surface border border-light-outline divide-y divide-light-outline">
+
+          <!-- Start Muted -->
+          <div class="min-h-[56px] px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface">Start Matches Muted</span>
+            <button type="button" role="switch" aria-checked="false" aria-label="Toggle Start Matches Muted" data-switch class="w-12 h-7 rounded-full bg-light-outline p-1 flex items-center justify-start transition-colors duration-card-flip">
+              <span class="w-5 h-5 rounded-full bg-light-surface-card block"></span>
+            </button>
+          </div>
+
+          <!-- Mic Mode -->
+          <div class="min-h-[56px] px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface">Mic Mode</span>
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-DEFAULT bg-light-surface-card border border-light-outline" data-segment>
+              <button type="button" aria-pressed="true" class="min-h-[32px] px-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-[12px] font-semibold">Open</button>
+              <button type="button" aria-pressed="false" class="min-h-[32px] px-2.5 rounded-sm bg-transparent text-light-muted font-label text-[12px] font-semibold">Push</button>
+            </div>
+          </div>
+
+          <!-- Output Device -->
+          <div class="min-h-[56px] px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface">Audio Output</span>
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-DEFAULT bg-light-surface-card border border-light-outline" data-segment>
+              <button type="button" aria-pressed="true" class="min-h-[32px] px-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-[12px] font-semibold">Speaker</button>
+              <button type="button" aria-pressed="false" class="min-h-[32px] px-2.5 rounded-sm bg-transparent text-light-muted font-label text-[12px] font-semibold">Earpiece</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Group 3: Data -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-muted uppercase tracking-wider" data-design-text-token="label-sm">
+          Data
+        </span>
+        <div class="rounded-md bg-light-surface border border-light-outline divide-y divide-light-outline">
+          <button type="button" class="w-full min-h-[52px] px-gutter-lg flex items-center justify-between text-left">
+            <span class="font-label text-label-lg text-destructive">Clear Custom Decks</span>
+            <span class="material-symbols-outlined text-[18px] text-destructive" aria-hidden="true">delete_outline</span>
+          </button>
+          <button type="button" class="w-full min-h-[52px] px-gutter-lg flex items-center justify-between text-left">
+            <span class="font-label text-label-lg text-destructive">Reset Cache</span>
+            <span class="material-symbols-outlined text-[18px] text-destructive" aria-hidden="true">restart_alt</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-switch]').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        const isChecked = sw.getAttribute('aria-checked') === 'true';
+        sw.setAttribute('aria-checked', String(!isChecked));
+        sw.classList.toggle('bg-light-primary', !isChecked);
+        sw.classList.toggle('justify-end', !isChecked);
+        sw.classList.toggle('bg-light-outline', isChecked);
+        sw.classList.toggle('justify-start', isChecked);
+      });
+    });
+
+    document.querySelectorAll('[data-segment]').forEach((group) => {
+      const btns = group.querySelectorAll('button');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('bg-transparent', 'text-light-muted');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('bg-transparent', 'text-light-muted');
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

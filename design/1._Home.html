@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHO? — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d1b212ee7b1473f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'player-one': '#C85A32',
+        'player-one-surface': '#FFEDE8',
+        'on-player-one-surface': '#5C1900',
+        'player-two': '#3A6B88',
+        'on-player-two': '#FFFFFF',
+        'player-two-surface': '#E4F3FF',
+        'on-player-two-surface': '#00344B',
+        'voice-active': '#3D7A5A',
+        'on-voice-active': '#FFFFFF',
+        'voice-active-surface': '#E6F2EC',
+        'on-voice-active-surface': '#123824',
+        'destructive': '#B33A32',
+        'eliminated': '#E6E4DE',
+        'light-primary': '#1E2022',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#6E7177',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F3EF',
+        'light-on-surface': '#1E2022',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1E2022',
+        'light-surface-container': '#ECEAE3',
+        'light-on-surface-container': '#1E2022',
+        'light-outline': '#DFDCD4',
+        'light-muted': '#696C72',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'thumb-dock': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '4px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-flip': '120ms',
+        'sheet-enter': '240ms',
+        'sheet-exit': '160ms',
+      },
+      transitionDelay: {
+        'card-flip': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-flip': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between px-page-margin pt-7 pb-6">
+
+    <!-- Top Safe Bar: Guide (?) and Settings (Gear) icon buttons only -->
+    <header class="flex items-center justify-end gap-gutter-sm">
+      <button id="guide-btn" type="button" aria-label="How to play guide" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-12 h-12 rounded-DEFAULT bg-light-surface-card text-light-on-surface border border-light-outline flex items-center justify-center active:translate-y-0.5 transition-transform duration-card-flip ease-card-flip">
+        <span class="material-symbols-outlined text-[20px]">help</span>
+      </button>
+      <button id="settings-btn" type="button" aria-label="Settings" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-12 h-12 rounded-DEFAULT bg-light-surface-card text-light-on-surface border border-light-outline flex items-center justify-center active:translate-y-0.5 transition-transform duration-card-flip ease-card-flip">
+        <span class="material-symbols-outlined text-[20px]">settings</span>
+      </button>
+    </header>
+
+    <!-- Upper-Center Typographic Header -->
+    <main class="flex-1 flex flex-col items-center justify-center text-center px-gutter-md">
+      <div class="w-16 h-20 rounded-md bg-light-surface-card border border-light-outline flex items-center justify-center mb-gutter-xl">
+        <span class="font-display text-display-lg-mobile text-player-one" data-design-text-token="display-lg-mobile">?</span>
+      </div>
+      <h1 class="font-display text-display-lg-mobile text-light-on-surface tracking-tight mb-gutter-sm" data-design-text-token="display-lg-mobile">
+        WHO?
+      </h1>
+      <p class="font-body text-body-md text-light-muted text-pretty" data-design-text-token="body-md">
+        Two-player tabletop deduction
+      </p>
+    </main>
+
+    <!-- Lower Thumb Zone (Bottom 30%) -->
+    <footer class="flex flex-col items-center gap-gutter-md pb-gutter-sm">
+      <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[56px] px-gutter-xl py-gutter-md rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary active:translate-y-0.5 transition-transform duration-card-flip ease-card-flip flex items-center justify-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smartphone</span>
+        <span data-design-text-token="label-lg">Pass &amp; Play</span>
+      </button>
+
+      <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-[56px] px-gutter-xl py-gutter-md rounded-DEFAULT bg-light-surface-card text-light-on-surface-card font-label text-label-lg border border-light-outline active:translate-y-0.5 transition-transform duration-card-flip ease-card-flip flex items-center justify-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wifi</span>
+        <span data-design-text-token="label-lg">Play Online</span>
+      </button>
+
+      <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm inline-flex items-center gap-gutter-xs active:scale-95 transition-transform duration-card-flip">
+        <span class="material-symbols-outlined text-[16px] text-light-muted" aria-hidden="true">style</span>
+        <span data-design-text-token="label-sm">Deck: Classic (24) ▾</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

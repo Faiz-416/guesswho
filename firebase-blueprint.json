@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "CustomDeck": {
+      "title": "CustomDeck",
+      "description": "A guest-created custom character deck containing up to 24 characters.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Local ephemeral guest session ID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Deck title (1 to 24 characters)."
+        },
+        "characters": {
+          "type": "array",
+          "description": "List of 1 to 24 character definition maps."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["private", "public"],
+          "description": "Deck visibility (private by default, or public)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "characters", "createdAt", "updatedAt"]
+    },
+    "PublicDeck": {
+      "title": "PublicDeck",
+      "description": "A guest-published shared deck with 12 to 24 characters readable by all guests.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "description": "Guest session ID of the deck creator."
+        },
+        "name": {
+          "type": "string",
+          "description": "Deck title (1 to 24 characters)."
+        },
+        "characters": {
+          "type": "array",
+          "description": "List of 12 to 24 character definition maps with synced cloud photo URLs."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["authorUid", "name", "characters", "visibility", "createdAt", "updatedAt"]
+    },
+    "DeckImage": {
+      "title": "DeckImage",
+      "description": "Compressed character portrait bytes (max 512x512 JPEG/WebP) shared across online rooms and public decks.",
+      "type": "object",
+      "properties": {
+        "uploaderUid": {
+          "type": "string",
+          "description": "Guest session ID that uploaded this image."
+        },
+        "contentType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/webp"]
+        },
+        "bytes": {
+          "type": "string",
+          "format": "byte",
+          "description": "Compressed image binary payload."
+        },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uploaderUid", "contentType", "bytes", "width", "height", "createdAt"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "Real-time 2-player guest online deduction match room keyed by room code with TTL.",
+      "type": "object",
+      "properties": {
+        "p1Uid": { "type": "string" },
+        "p2Uid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "deckName": { "type": "string" },
+        "characters": { "type": "array" },
+        "p1SecretId": { "type": "string" },
+        "p2SecretId": { "type": "string" },
+        "p1FlippedIds": { "type": "array" },
+        "p2FlippedIds": { "type": "array" },
+        "turnUid": { "type": "string" },
+        "turnCount": { "type": "integer" },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "picking", "playing", "finished", "closed"]
+        },
+        "voiceChatEnabled": { "type": "boolean" },
+        "p1Muted": { "type": "boolean" },
+        "p2Muted": { "type": "boolean" },
+        "p1Speaking": { "type": "boolean" },
+        "p2Speaking": { "type": "boolean" },
+        "winnerUid": { "type": "string" },
+        "winReason": {
+          "type": "string",
+          "enum": ["correct_guess", "wrong_guess"]
+        },
+        "guessedCharacterId": { "type": "string" },
+        "closedByUid": { "type": "string" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "p1Uid",
+        "memberUids",
+        "deckName",
+        "characters",
+        "p1FlippedIds",
+        "p2FlippedIds",
+        "turnUid",
+        "turnCount",
+        "status",
+        "voiceChatEnabled",
+        "p1Muted",
+        "p2Muted",
+        "p1Speaking",
+        "p2Speaking",
+        "expiresAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomQuestion": {
+      "title": "RoomQuestion",
+      "description": "Yes/No question log entry inside a game room.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderUid": { "type": "string" },
+        "text": { "type": "string" },
+        "answer": {
+          "type": "string",
+          "enum": ["", "YES", "NO"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "memberUids", "senderUid", "text", "answer", "createdAt", "updatedAt"]
+    },
+    "RoomSignal": {
+      "title": "RoomSignal",
+      "description": "WebRTC SDP/ICE signaling entry inside a game room.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderUid": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["offer", "answer", "candidate"]
+        },
+        "sdp": { "type": "string" },
+        "sdpMid": { "type": "string" },
+        "sdpMLineIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomCode",
+        "memberUids",
+        "senderUid",
+        "type",
+        "sdp",
+        "sdpMid",
+        "sdpMLineIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/decks/{deckId}": {
+      "schema": { "$ref": "#/entities/CustomDeck" },
+      "description": "Guest custom character decks keyed by local guest session ID."
+    },
+    "/public_decks/{deckId}": {
+      "schema": { "$ref": "#/entities/PublicDeck" },
+      "description": "Guest-accessible public decks (12 to 24 characters)."
+    },
+    "/deck_images/{imageId}": {
+      "schema": { "$ref": "#/entities/DeckImage" },
+      "description": "Compressed character portrait bytes synced for online rooms and public decks."
+    },
+    "/rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/GameRoom" },
+      "description": "Active and completed guest multiplayer rooms with TTL."
+    },
+    "/rooms/{roomCode}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/RoomQuestion" },
+      "description": "Yes/No question and reply log entries for an online room."
+    },
+    "/rooms/{roomCode}/signals/{signalId}": {
+      "schema": { "$ref": "#/entities/RoomSignal" },
+      "description": "WebRTC voice signaling messages (offer, answer, ICE candidates) for an online room."
+    }
+  }
+}

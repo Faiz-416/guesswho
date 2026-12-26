@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHO? — How to Play</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d1b212ee7b1473f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'player-one': '#C85A32',
+        'player-one-surface': '#FFEDE8',
+        'on-player-one-surface': '#5C1900',
+        'player-two': '#3A6B88',
+        'on-player-two': '#FFFFFF',
+        'player-two-surface': '#E4F3FF',
+        'on-player-two-surface': '#00344B',
+        'voice-active': '#3D7A5A',
+        'on-voice-active': '#FFFFFF',
+        'voice-active-surface': '#E6F2EC',
+        'on-voice-active-surface': '#123824',
+        'destructive': '#B33A32',
+        'eliminated': '#E6E4DE',
+        'light-primary': '#1E2022',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#6E7177',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F3EF',
+        'light-on-surface': '#1E2022',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1E2022',
+        'light-surface-container': '#ECEAE3',
+        'light-on-surface-container': '#1E2022',
+        'light-outline': '#DFDCD4',
+        'light-muted': '#696C72',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'thumb-dock': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '4px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-flip': '120ms',
+        'sheet-enter': '240ms',
+        'sheet-exit': '160ms',
+      },
+      transitionDelay: {
+        'card-flip': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-flip': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col justify-end overflow-hidden">
+
+    <!-- Underlying Home Screen (Dimmed, no blur) -->
+    <div class="absolute inset-0 flex flex-col justify-between px-page-margin pt-7 pb-6 opacity-40 pointer-events-none" aria-hidden="true">
+      <header class="flex items-center justify-end gap-gutter-sm">
+        <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-card border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">help</span>
+        </div>
+        <div class="w-12 h-12 rounded-DEFAULT bg-light-surface-card border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </div>
+      </header>
+      <div class="flex-1 flex flex-col items-center justify-center text-center">
+        <div class="w-16 h-20 rounded-md bg-light-surface-card border border-light-outline flex items-center justify-center mb-gutter-xl">
+          <span class="font-display text-display-lg-mobile text-player-one">?</span>
+        </div>
+        <span class="font-display text-display-lg-mobile text-light-on-surface">WHO?</span>
+      </div>
+      <div class="h-32"></div>
+    </div>
+
+    <!-- Matte Scrim (No glassmorphism) -->
+    <div class="absolute inset-0 bg-light-on-surface/35" aria-hidden="true"></div>
+
+    <!-- Guide Bottom Sheet -->
+    <section role="dialog" aria-label="How to Play" class="relative z-10 w-full bg-light-surface-card rounded-t-xl border-t border-light-outline px-page-margin pt-gutter-md pb-8 flex flex-col gap-gutter-lg">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-light-outline mx-auto" aria-hidden="true"></div>
+
+      <!-- Header + Close -->
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+          How to Play
+        </h2>
+        <button type="button" aria-label="Close guide" class="w-12 h-12 rounded-DEFAULT bg-light-surface text-light-on-surface border border-light-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Stepped Guide Cards -->
+      <div class="flex flex-col gap-gutter-md">
+
+        <!-- Step 1 Card -->
+        <div data-guide-step="0" class="rounded-lg bg-light-surface border border-light-outline p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-24 h-28 rounded-DEFAULT bg-light-surface-card border-2 border-player-one flex flex-col items-center justify-center gap-2 p-2">
+            <svg viewBox="0 0 64 64" class="w-14 h-14">
+              <rect width="64" height="64" rx="8" fill="#FFEDE8"></rect>
+              <circle cx="32" cy="26" r="11" fill="#D98B6C"></circle>
+              <path d="M20 25c0-9 24-9 24 0" fill="#2D2A26"></path>
+              <rect x="18" y="42" width="28" height="22" rx="8" fill="#C85A32"></rect>
+            </svg>
+            <span class="font-label text-[11px] font-semibold text-on-player-one-surface">SECRET</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-on-player-one-surface">STEP 1 OF 3</span>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+              Pick your secret face
+            </h3>
+            <p class="font-body text-body-md text-light-muted text-pretty" data-design-text-token="body-md">
+              Choose one character from the board before the match starts. Keep it hidden from your opponent.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 Card -->
+        <div data-guide-step="1" hidden class="rounded-lg bg-light-surface border border-light-outline p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-16 h-20 rounded-DEFAULT bg-light-surface-card border border-light-outline flex flex-col items-center justify-center p-1.5">
+              <div class="w-10 h-10 rounded-sm bg-player-two-surface mb-1 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px] text-player-two">face</span>
+              </div>
+              <span class="font-label text-[10px] text-light-on-surface">Maya</span>
+            </div>
+            <div class="w-16 h-20 rounded-DEFAULT bg-eliminated border border-light-outline flex flex-col items-center justify-center p-1.5 opacity-55">
+              <div class="w-10 h-10 rounded-sm bg-light-surface-container mb-1 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px] text-light-muted">close</span>
+              </div>
+              <span class="font-label text-[10px] text-light-muted line-through">Leo</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-player-two">STEP 2 OF 3</span>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+              Ask yes/no questions &amp; flip down faces
+            </h3>
+            <p class="font-body text-body-md text-light-muted text-pretty" data-design-text-token="body-md">
+              Take turns asking about traits like glasses, hats, or hair. Tap cards to flip down anyone who doesn’t match.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 Card -->
+        <div data-guide-step="2" hidden class="rounded-lg bg-light-surface border border-light-outline p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-24 h-28 rounded-DEFAULT bg-light-surface-card border-2 border-voice-active flex flex-col items-center justify-center gap-1.5 p-2">
+            <span class="material-symbols-outlined text-[32px] text-voice-active">verified</span>
+            <span class="font-label text-[11px] font-semibold text-voice-active">GUESS</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-voice-active">STEP 3 OF 3</span>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+              Guess to win
+            </h3>
+            <p class="font-body text-body-md text-light-muted text-pretty" data-design-text-token="body-md">
+              When you’re ready, tap Guess and select your opponent’s secret character. Guess right to win the round!
+            </p>
+          </div>
+        </div>
+
+        <!-- Step Dots & Prev/Next Controls -->
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <button id="prev-step-btn" type="button" aria-label="Previous step" disabled class="min-h-[44px] px-gutter-md rounded-DEFAULT bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm opacity-40">
+            Back
+          </button>
+
+          <div class="flex items-center gap-gutter-sm" role="tablist" aria-label="Guide steps">
+            <button type="button" data-dot="0" aria-label="Step 1" class="w-6 h-2 rounded-full bg-light-primary transition-all"></button>
+            <button type="button" data-dot="1" aria-label="Step 2" class="w-2 h-2 rounded-full bg-light-outline transition-all"></button>
+            <button type="button" data-dot="2" aria-label="Step 3" class="w-2 h-2 rounded-full bg-light-outline transition-all"></button>
+          </div>
+
+          <button id="next-step-btn" type="button" aria-label="Next step" class="min-h-[44px] px-gutter-md rounded-DEFAULT bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm">
+            Next
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Got it CTA -->
+      <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[56px] px-gutter-xl py-gutter-md rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary active:translate-y-0.5 transition-transform duration-card-flip">
+        <span data-design-text-token="label-lg">Got it</span>
+      </button>
+
+    </section>
+
+  </div>
+
+  <script>
+    const steps = document.querySelectorAll('[data-guide-step]');
+    const dots = document.querySelectorAll('[data-dot]');
+    const prevBtn = document.getElementById('prev-step-btn');
+    const nextBtn = document.getElementById('next-step-btn');
+    let current = 0;
+
+    function showStep(idx) {
+      current = Math.max(0, Math.min(steps.length - 1, idx));
+      steps.forEach((el, i) => el.hidden = i !== current);
+      dots.forEach((dot, i) => {
+        dot.className = i === current
+          ? 'w-6 h-2 rounded-full bg-light-primary transition-all'
+          : 'w-2 h-2 rounded-full bg-light-outline transition-all';
+      });
+      prevBtn.disabled = current === 0;
+      prevBtn.classList.toggle('opacity-40', current === 0);
+      nextBtn.disabled = current === steps.length - 1;
+      nextBtn.classList.toggle('opacity-40', current === steps.length - 1);
+    }
+
+    prevBtn.addEventListener('click', () => showStep(current - 1));
+    nextBtn.addEventListener('click', () => showStep(current + 1));
+    dots.forEach((dot) => dot.addEventListener('click', () => showStep(Number(dot.dataset.dot))));
+  </script>
+
+
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHO? — Question &amp; Reply Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d1b212ee7b1473f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'player-one': '#C85A32',
+        'player-one-surface': '#FFEDE8',
+        'on-player-one-surface': '#5C1900',
+        'player-two': '#3A6B88',
+        'on-player-two': '#FFFFFF',
+        'player-two-surface': '#E4F3FF',
+        'on-player-two-surface': '#00344B',
+        'voice-active': '#3D7A5A',
+        'on-voice-active': '#FFFFFF',
+        'voice-active-surface': '#E6F2EC',
+        'on-voice-active-surface': '#123824',
+        'destructive': '#B33A32',
+        'eliminated': '#E6E4DE',
+        'light-primary': '#1E2022',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#6E7177',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F4F3EF',
+        'light-on-surface': '#1E2022',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1E2022',
+        'light-surface-container': '#ECEAE3',
+        'light-on-surface-container': '#1E2022',
+        'light-outline': '#DFDCD4',
+        'light-muted': '#696C72',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'thumb-dock': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '4px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-flip': '120ms',
+        'sheet-enter': '240ms',
+        'sheet-exit': '160ms',
+      },
+      transitionDelay: {
+        'card-flip': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-flip': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col justify-end overflow-hidden">
+
+    <!-- Underlying Online Board Header Preview (Dimmed, no blur) -->
+    <div class="absolute inset-x-0 top-0 px-page-margin pt-7 pb-gutter-md flex items-center justify-between opacity-35 pointer-events-none" aria-hidden="true">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-3 h-3 rounded-full bg-player-two"></span>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container font-mono text-mono-sm">Left: 10 | Opp: 12</span>
+      </div>
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-card text-light-on-surface border border-light-outline font-label text-label-sm">Hold: My Card</span>
+    </div>
+
+    <!-- Matte Scrim -->
+    <div class="absolute inset-0 bg-light-on-surface/35" aria-hidden="true"></div>
+
+    <!-- Draggable Question / Reply Bottom Sheet -->
+    <section role="dialog" aria-label="Question and Reply" class="relative z-10 w-full bg-light-surface-card rounded-t-xl border-t border-light-outline px-page-margin pt-gutter-md pb-6 flex flex-col gap-gutter-md">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-light-outline mx-auto" aria-hidden="true"></div>
+
+      <!-- Sheet Header -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-player-two" aria-hidden="true"></span>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Questions
+          </h2>
+        </div>
+        <span class="font-mono text-mono-sm text-light-muted" data-design-text-token="mono-sm">ROOM K4M9</span>
+      </div>
+
+      <!-- Simple Yes/No Chat Log -->
+      <div class="rounded-DEFAULT bg-light-surface border border-light-outline p-gutter-md flex flex-col gap-gutter-md max-h-[240px] overflow-y-auto">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-on-player-one-surface" data-design-text-token="label-sm">You</span>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Does your person wear glasses?</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-card border border-light-outline font-mono text-mono-sm text-light-on-surface shrink-0" data-design-text-token="mono-sm">NO</span>
+        </div>
+
+        <div class="border-t border-light-outline pt-gutter-sm flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-player-two" data-design-text-token="label-sm">Opponent</span>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Do they have a hat on?</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-player-two-surface text-on-player-two-surface border border-player-two font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">YES</span>
+        </div>
+
+        <div class="border-t border-light-outline pt-gutter-sm flex items-start justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-player-two" data-design-text-token="label-sm">Opponent asks</span>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Do they have facial hair or a beard?</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-player-one-surface text-on-player-one-surface font-mono text-mono-sm shrink-0" data-design-text-token="mono-sm">...</span>
+        </div>
+      </div>
+
+      <!-- Quick-Tap Trait Chips -->
+      <div class="flex flex-wrap gap-gutter-xs">
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="trait-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm">Glasses</button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="trait-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm">Hat</button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="trait-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm">Hair</button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="trait-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm">Beard</button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="trait-chip min-h-[40px] px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm">Smile</button>
+      </div>
+
+      <!-- Question Text Input -->
+      <div class="flex items-center gap-gutter-sm">
+        <input id="question-input" type="text" placeholder="Ask a yes/no question..." aria-label="Ask a yes or no question" class="flex-1 min-h-[48px] px-gutter-md rounded-DEFAULT bg-light-surface border border-light-outline font-body text-body-md text-light-on-surface placeholder:text-light-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-light-primary">
+        <button type="button" aria-label="Send question" class="w-12 h-12 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+        </button>
+      </div>
+
+      <!-- Big YES / NO Response Buttons (Thumb Zone when answering) -->
+      <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+        <button type="button" class="min-h-[56px] rounded-DEFAULT bg-player-two text-on-player-two font-label text-label-lg border border-player-two active:translate-y-0.5 transition-transform duration-card-flip">
+          <span data-design-text-token="label-lg">YES</span>
+        </button>
+        <button type="button" class="min-h-[56px] rounded-DEFAULT bg-light-surface-card text-light-on-surface font-label text-label-lg border border-light-outline active:translate-y-0.5 transition-transform duration-card-flip">
+          <span data-design-text-token="label-lg">NO</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('question-input');
+      var chips = document.querySelectorAll('.trait-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          input.value = 'Does your person have ' + chip.textContent.toLowerCase() + '?';
+          input.focus();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

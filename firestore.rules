@@ -1,0 +1,372 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidGuestId(id) {
+      return id is string && id.size() >= 6 && id.size() <= 128 && id.matches('^guest_[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRoomCode(code) {
+      return code is string && code.size() >= 4 && code.size() <= 6 && code.matches('^[A-Z0-9]{4,6}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidDeck(data) {
+      return isValidGuestId(data.userId) &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 24 &&
+             data.characters is list &&
+             data.characters.size() >= 1 &&
+             data.characters.size() <= 24 &&
+             data.characters[0] is map &&
+             (!('visibility' in data) || data.visibility in ['private', 'public']) &&
+             (!('visibility' in data) || data.visibility != 'public' || data.characters.size() >= 12);
+    }
+
+    function isValidPublicDeck(data) {
+      return isValidGuestId(data.authorUid) &&
+             data.name is string &&
+             data.name.size() >= 1 &&
+             data.name.size() <= 24 &&
+             data.visibility == 'public' &&
+             data.characters is list &&
+             data.characters.size() >= 12 &&
+             data.characters.size() <= 24 &&
+             data.characters[0] is map;
+    }
+
+    function isValidRoom(data) {
+      return isValidGuestId(data.p1Uid) &&
+             (!('p2Uid' in data) || data.p2Uid == null || isValidGuestId(data.p2Uid)) &&
+             data.memberUids is list &&
+             data.memberUids.size() >= 1 &&
+             data.memberUids.size() <= 2 &&
+             isValidGuestId(data.memberUids[0]) &&
+             data.deckName is string &&
+             data.deckName.size() >= 1 &&
+             data.deckName.size() <= 24 &&
+             data.characters is list &&
+             data.characters.size() >= 12 &&
+             data.characters.size() <= 24 &&
+             data.characters[0] is map &&
+             (!('p1SecretId' in data) || data.p1SecretId == null || (data.p1SecretId is string && data.p1SecretId.size() <= 64)) &&
+             (!('p2SecretId' in data) || data.p2SecretId == null || (data.p2SecretId is string && data.p2SecretId.size() <= 64)) &&
+             data.p1FlippedIds is list &&
+             data.p1FlippedIds.size() <= 24 &&
+             (data.p1FlippedIds.size() == 0 || data.p1FlippedIds[0] is string) &&
+             data.p2FlippedIds is list &&
+             data.p2FlippedIds.size() <= 24 &&
+             (data.p2FlippedIds.size() == 0 || data.p2FlippedIds[0] is string) &&
+             isValidGuestId(data.turnUid) &&
+             data.turnCount is int &&
+             data.turnCount >= 1 &&
+             data.turnCount <= 999 &&
+             data.status in ['waiting', 'picking', 'playing', 'finished', 'closed'] &&
+             data.voiceChatEnabled is bool &&
+             data.p1Muted is bool &&
+             data.p2Muted is bool &&
+             data.p1Speaking is bool &&
+             data.p2Speaking is bool &&
+             (!('winnerUid' in data) || data.winnerUid == null || isValidGuestId(data.winnerUid)) &&
+             (!('winReason' in data) || data.winReason == null || data.winReason in ['correct_guess', 'wrong_guess']) &&
+             (!('guessedCharacterId' in data) || data.guessedCharacterId == null || (data.guessedCharacterId is string && data.guessedCharacterId.size() <= 64)) &&
+             (!('closedByUid' in data) || data.closedByUid == null || isValidGuestId(data.closedByUid)) &&
+             data.expiresAt is timestamp;
+    }
+
+    function isValidQuestion(data) {
+      return data.roomCode is string &&
+             isValidRoomCode(data.roomCode) &&
+             data.memberUids is list &&
+             data.memberUids.size() == 2 &&
+             isValidGuestId(data.memberUids[0]) &&
+             isValidGuestId(data.memberUids[1]) &&
+             isValidGuestId(data.senderUid) &&
+             data.text is string &&
+             data.text.size() >= 1 &&
+             data.text.size() <= 160 &&
+             data.answer in ['', 'YES', 'NO'];
+    }
+
+    function isValidSignal(data) {
+      return data.roomCode is string &&
+             isValidRoomCode(data.roomCode) &&
+             data.memberUids is list &&
+             data.memberUids.size() == 2 &&
+             isValidGuestId(data.memberUids[0]) &&
+             isValidGuestId(data.memberUids[1]) &&
+             isValidGuestId(data.senderUid) &&
+             data.senderUid in data.memberUids &&
+             data.type in ['offer', 'answer', 'candidate'] &&
+             data.sdp is string &&
+             data.sdp.size() >= 1 &&
+             data.sdp.size() <= 32768 &&
+             data.sdpMid is string &&
+             data.sdpMid.size() <= 64 &&
+             data.sdpMLineIndex is int &&
+             data.sdpMLineIndex >= 0 &&
+             data.sdpMLineIndex <= 64;
+    }
+
+    match /users/{userId}/decks/{deckId} {
+      allow get, list: if isValidGuestId(userId);
+
+      allow create: if isValidGuestId(userId) &&
+                       isValidId(deckId) &&
+                       incoming().userId == userId &&
+                       incoming().keys().hasAll(['userId', 'name', 'characters', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'name', 'characters', 'visibility', 'createdAt', 'updatedAt']) &&
+                       isValidDeck(incoming()) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time;
+
+      allow update: if isValidGuestId(userId) &&
+                       isValidId(deckId) &&
+                       isValidDeck(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'characters', 'visibility', 'updatedAt']);
+
+      allow delete: if isValidGuestId(userId) && isValidId(deckId);
+    }
+
+    match /public_decks/{deckId} {
+      allow get, list: if true;
+
+      allow create: if isValidId(deckId) &&
+                       incoming().keys().hasAll(['authorUid', 'name', 'characters', 'visibility', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['authorUid', 'name', 'characters', 'visibility', 'createdAt', 'updatedAt']) &&
+                       isValidPublicDeck(incoming()) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time;
+
+      allow update: if isValidId(deckId) &&
+                       isValidPublicDeck(incoming()) &&
+                       incoming().authorUid == existing().authorUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'characters', 'visibility', 'updatedAt']);
+
+      allow delete: if isValidId(deckId);
+    }
+
+    match /deck_images/{imageId} {
+      allow get: if isValidId(imageId);
+      allow list: if false;
+
+      allow create: if isValidId(imageId) &&
+                       incoming().keys().hasAll(['uploaderUid', 'contentType', 'bytes', 'width', 'height', 'createdAt']) &&
+                       incoming().keys().hasOnly(['uploaderUid', 'contentType', 'bytes', 'width', 'height', 'createdAt']) &&
+                       isValidGuestId(incoming().uploaderUid) &&
+                       incoming().contentType in ['image/jpeg', 'image/webp'] &&
+                       incoming().bytes is bytes &&
+                       incoming().bytes.size() >= 16 &&
+                       incoming().bytes.size() <= 350000 &&
+                       incoming().width is int &&
+                       incoming().width >= 1 &&
+                       incoming().width <= 512 &&
+                       incoming().height is int &&
+                       incoming().height >= 1 &&
+                       incoming().height <= 512 &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time;
+
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /rooms/{roomCode} {
+      allow get: if isValidRoomCode(roomCode);
+      allow list: if false;
+
+      allow create: if isValidRoomCode(roomCode) &&
+                       isValidGuestId(incoming().p1Uid) &&
+                       incoming().memberUids.size() == 1 &&
+                       incoming().memberUids[0] == incoming().p1Uid &&
+                       incoming().status == 'waiting' &&
+                       incoming().turnUid == incoming().p1Uid &&
+                       incoming().turnCount == 1 &&
+                       incoming().p1FlippedIds.size() == 0 &&
+                       incoming().p2FlippedIds.size() == 0 &&
+                       incoming().expiresAt > request.time &&
+                       incoming().keys().hasAll([
+                         'p1Uid', 'memberUids', 'deckName', 'characters',
+                         'p1FlippedIds', 'p2FlippedIds', 'turnUid', 'turnCount',
+                         'status', 'voiceChatEnabled', 'p1Muted', 'p2Muted',
+                         'p1Speaking', 'p2Speaking', 'expiresAt', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'p1Uid', 'p2Uid', 'memberUids', 'deckName', 'characters',
+                         'p1SecretId', 'p2SecretId', 'p1FlippedIds', 'p2FlippedIds',
+                         'turnUid', 'turnCount', 'status', 'voiceChatEnabled',
+                         'p1Muted', 'p2Muted', 'p1Speaking', 'p2Speaking',
+                         'winnerUid', 'winReason', 'guessedCharacterId',
+                         'closedByUid', 'expiresAt', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidRoom(incoming()) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time;
+
+      allow update: if isValidRoomCode(roomCode) &&
+                       isValidRoom(incoming()) &&
+                       existing().status in ['waiting', 'picking', 'playing'] &&
+                       incoming().p1Uid == existing().p1Uid &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time && (
+                         // Action 1: Player 2 joins waiting room
+                         (
+                           existing().status == 'waiting' &&
+                           existing().expiresAt > request.time &&
+                           (!('p2Uid' in existing()) || existing().p2Uid == null) &&
+                           isValidGuestId(incoming().p2Uid) &&
+                           incoming().p2Uid != existing().p1Uid &&
+                           incoming().memberUids.size() == 2 &&
+                           incoming().memberUids.hasAll([existing().p1Uid, incoming().p2Uid]) &&
+                           incoming().status == 'picking' &&
+                           incoming().expiresAt > request.time &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['p2Uid', 'memberUids', 'status', 'expiresAt', 'updatedAt'])
+                         ) ||
+                         // Action 2: Player 1 picks secret
+                         (
+                           existing().status == 'picking' &&
+                           incoming().p1SecretId is string &&
+                           incoming().p1SecretId.size() >= 1 &&
+                           incoming().status in ['picking', 'playing'] &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['p1SecretId', 'status', 'expiresAt', 'updatedAt'])
+                         ) ||
+                         // Action 3: Player 2 picks secret
+                         (
+                           existing().status == 'picking' &&
+                           existing().p2Uid != null &&
+                           incoming().p2SecretId is string &&
+                           incoming().p2SecretId.size() >= 1 &&
+                           incoming().status in ['picking', 'playing'] &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['p2SecretId', 'status', 'expiresAt', 'updatedAt'])
+                         ) ||
+                         // Action 4: Board flips, voice toggle, end turn, or final guess
+                         (
+                           existing().status == 'playing' &&
+                           incoming().memberUids == existing().memberUids &&
+                           incoming().p2Uid == existing().p2Uid &&
+                           incoming().status in ['playing', 'finished'] &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'p1FlippedIds', 'p2FlippedIds',
+                             'p1Muted', 'p2Muted', 'p1Speaking', 'p2Speaking',
+                             'turnUid', 'turnCount', 'status',
+                             'winnerUid', 'winReason', 'guessedCharacterId',
+                             'expiresAt', 'updatedAt'
+                           ])
+                         ) ||
+                         // Action 5: Host or guest closes/leaves room before or during match
+                         (
+                           incoming().status == 'closed' &&
+                           incoming().closedByUid in existing().memberUids &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'closedByUid', 'expiresAt', 'updatedAt'])
+                         )
+                       );
+
+      allow delete: if isValidRoomCode(roomCode) &&
+                       (
+                         existing().status in ['waiting', 'closed', 'finished'] ||
+                         existing().expiresAt <= request.time
+                       );
+
+      match /questions/{questionId} {
+        allow get, list: if isValidRoomCode(roomCode);
+
+        allow create: if isValidRoomCode(roomCode) &&
+                         isValidId(questionId) &&
+                         incoming().roomCode == roomCode &&
+                         incoming().senderUid in incoming().memberUids &&
+                         incoming().answer == '' &&
+                         incoming().keys().hasAll([
+                           'roomCode', 'memberUids', 'senderUid', 'text', 'answer', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'roomCode', 'memberUids', 'senderUid', 'text', 'answer', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidQuestion(incoming()) &&
+                         incoming().createdAt is timestamp &&
+                         incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time;
+
+        allow update: if isValidRoomCode(roomCode) &&
+                         isValidId(questionId) &&
+                         existing().answer == '' &&
+                         incoming().answer in ['YES', 'NO'] &&
+                         incoming().roomCode == existing().roomCode &&
+                         incoming().memberUids == existing().memberUids &&
+                         incoming().senderUid == existing().senderUid &&
+                         incoming().text == existing().text &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         isValidQuestion(incoming()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['answer', 'updatedAt']);
+
+        allow delete: if isValidRoomCode(roomCode);
+      }
+
+      match /signals/{signalId} {
+        allow get, list: if isValidRoomCode(roomCode);
+
+        allow create: if isValidRoomCode(roomCode) &&
+                         isValidId(signalId) &&
+                         incoming().roomCode == roomCode &&
+                         incoming().keys().hasAll([
+                           'roomCode', 'memberUids', 'senderUid', 'type', 'sdp',
+                           'sdpMid', 'sdpMLineIndex', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'roomCode', 'memberUids', 'senderUid', 'type', 'sdp',
+                           'sdpMid', 'sdpMLineIndex', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidSignal(incoming()) &&
+                         incoming().createdAt is timestamp &&
+                         incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time;
+
+        allow update: if isValidRoomCode(roomCode) &&
+                         isValidId(signalId) &&
+                         incoming().roomCode == existing().roomCode &&
+                         incoming().memberUids == existing().memberUids &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         isValidSignal(incoming()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'senderUid', 'type', 'sdp', 'sdpMid', 'sdpMLineIndex', 'updatedAt'
+                         ]);
+
+        allow delete: if isValidRoomCode(roomCode);
+      }
+    }
+  }
+}

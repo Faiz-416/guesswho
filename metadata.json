@@ -1,0 +1,6 @@
+{
+  "name": "Guess Who?",
+  "description": "Two-player tabletop deduction game with Pass & Play, online room multiplayer, and custom character decks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
